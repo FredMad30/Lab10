@@ -1,6 +1,7 @@
 import flet as ft
 from UI.alert import AlertManager
 
+
 class View:
     def __init__(self, page: ft.Page):
         # Page
@@ -31,8 +32,10 @@ class View:
 
         # Importo Medio Minimo
         self.importo_medio_minimo = ft.TextField(label="Importo medio minimo (€)", width=300)
-        pulsante_analizza = ft.Button("Analizza Filiali",
-                                      on_click=self.controller.mostra_collegamenti)
+        pulsante_analizza = ft.Button(
+            "Analizza Filiali",
+            on_click=self.controller.mostra_collegamenti,
+        )
 
         # Visualizzazione mediante ListView
         self.lista_visualizzazione = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=True)
@@ -49,7 +52,11 @@ class View:
             ft.Divider(),
 
             # Sezione 2
-            ft.Row([self.importo_medio_minimo, pulsante_analizza], alignment=ft.MainAxisAlignment.CENTER, spacing=20),
+            ft.Row(
+                [self.importo_medio_minimo, pulsante_analizza],
+                alignment=ft.MainAxisAlignment.CENTER,
+                spacing=20,
+            ),
             ft.Divider(),
 
             # Sezione 3
@@ -58,7 +65,7 @@ class View:
                 height=430,
                 border=ft.Border.all(1, ft.Colors.BLACK),
                 padding=10,
-            )
+            ),
         )
 
         self.page.scroll = "adaptive"
